@@ -1,0 +1,6 @@
+{
+  "name": "Wardrobe Manager",
+  "description": "A rule-based digital wardrobe manager that suggests outfits based on weather and occasion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

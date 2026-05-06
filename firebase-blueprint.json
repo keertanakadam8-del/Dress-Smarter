@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "WardrobeItem": {
+      "title": "Wardrobe Item",
+      "description": "A single piece of clothing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["top", "bottom", "shoes", "outerwear", "accessory"] },
+        "category": { "type": "string" },
+        "color": { "type": "string" },
+        "occasion": { "type": "string", "enum": ["casual", "formal", "party", "sport"] },
+        "weather": { "type": "string", "enum": ["hot", "cold", "rainy", "all"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "occasion", "weather", "createdAt"]
+    },
+    "Outfit": {
+      "title": "Outfit",
+      "description": "A collection of wardrobe items for a specific day.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "itemIds": { "type": "array", "items": { "type": "string" } },
+        "occasion": { "type": "string" },
+        "weather": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "itemIds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document."
+    },
+    "/users/{userId}/wardrobe/{itemId}": {
+      "schema": "WardrobeItem",
+      "description": "Individual wardrobe items for a user."
+    },
+    "/users/{userId}/outfits/{outfitId}": {
+      "schema": "Outfit",
+      "description": "Planned outfits for a user."
+    }
+  }
+}
